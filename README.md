@@ -16,7 +16,7 @@ Working now:
 - Logged-in session kept in an httpOnly cookie, with a menu that shows the user's name and Logout.
 - Smooth page transitions. The menu and footer stay put and only the page fades in.
 
-Admin console (`admin/`): sign-in and the Overview page (headline numbers, merchant directory, application review panel, recent orders). It shows real zeros and empty states until the merchant, order and customer APIs exist. Run it with `npm run dev` inside `admin/` (port 5174).
+Admin console (`admin/`): sign-in plus six pages (Overview, Merchants, Applications, Orders & Dispatches, Customers, Settings). They show real zeros and empty states until the merchant, order, customer and settings APIs exist. Lists filter, sort and page in the browser and export to CSV. Run it with `npm run dev` inside `admin/` (port 5174).
 
 Not built yet: product API and product pages, checkout, orders, the other admin pages, an admin role on users, saving of contact inquiries, and the newsletter backend.
 
