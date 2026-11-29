@@ -1,41 +1,26 @@
 import { NavLink } from 'react-router-dom'
 import { ADMIN_NAV } from '../config/adminContent.js'
+import { formatCount } from '../utils/format.js'
 
-const itemClass = 'relative px-3 py-2 text-[15px] font-medium rounded-md whitespace-nowrap flex items-center gap-2'
+const itemClass = 'relative h-full px-1 text-sm uppercase tracking-wider whitespace-nowrap flex items-center gap-2 transition-colors'
 
-// The main tabs. Only pages that exist are links; the others show greyed out until they are built.
-function AdminNav({ badges = {}, className = '' }) {
+// The main tabs. A tab with a number shows it only when there is something to count.
+function AdminNav({ counts, className = '' }) {
   return (
-    <nav aria-label='Main' className={`items-center gap-1 ${className}`}>
-      {ADMIN_NAV.map(({ id, label, to, badge }) => {
-        const count = badge ? badges[badge] : 0
-        const badgeEl = count > 0 && (
-          <span className='px-1.5 text-[11px] font-bold rounded-md bg-terracotta text-white font-mono leading-tight'>{count}</span>
-        )
-
-        if (!to) {
-          return (
-            <span key={id} aria-disabled='true' title='Not available yet' className={`${itemClass} text-outline/60 cursor-not-allowed`}>
-              {label}
-              {badgeEl}
-            </span>
-          )
-        }
-
+    <nav aria-label='Main' className={`items-stretch gap-6 ${className}`}>
+      {ADMIN_NAV.map(({ id, label, to, count, alert }) => {
+        const total = count ? counts[count] : 0
         return (
-          <NavLink
-            key={id}
-            to={to}
-            end
-            className={({ isActive }) =>
-              `${itemClass} transition-colors ${isActive ? 'text-accent font-semibold' : 'text-muted hover:text-ink hover:bg-hover'}`
-            }
-          >
+          <NavLink key={id} to={to} end={to === '/'} className={({ isActive }) => `${itemClass} ${isActive ? 'text-accent font-medium' : 'text-muted hover:text-ink'}`}>
             {({ isActive }) => (
               <>
                 {label}
-                {badgeEl}
-                {isActive && <span className='absolute bottom-0 left-3 right-3 h-0.5 bg-accent rounded-md' />}
+                {total > 0 && (
+                  <span className={`px-1.5 py-0.5 text-xs rounded-sm normal-case tracking-normal ${alert ? 'bg-terracotta-soft text-terracotta-ink font-medium' : 'bg-tonal text-muted'}`}>
+                    {formatCount(total)}
+                  </span>
+                )}
+                {isActive && <span className='absolute bottom-0 inset-x-0 h-0.5 bg-accent' />}
               </>
             )}
           </NavLink>

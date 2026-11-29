@@ -5,6 +5,8 @@ const tones = {
   danger: 'bg-danger-soft text-danger-ink',
   info: 'bg-info-soft text-info-ink',
   neutral: 'bg-neutral-soft text-ink',
+  ink: 'bg-ink text-white',
+  plain: 'bg-transparent text-muted ring-1 ring-line',
 }
 
 // A small status tag. The tone picks the color; the status lists in config/adminContent.js decide which tone a status gets.

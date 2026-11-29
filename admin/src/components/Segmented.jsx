@@ -7,21 +7,21 @@ const styles = {
     on: 'bg-accent-soft text-accent-ink font-semibold',
     off: 'text-muted hover:text-ink',
   },
-  // Loose tabs: the chosen option is filled (the merchant status tabs).
+  // Loose tabs: the chosen option is filled (status tabs). They scroll sideways on small screens.
   tabs: {
-    wrap: 'gap-2 border-b border-line pb-3 overflow-x-auto',
+    wrap: 'gap-2 overflow-x-auto max-w-full',
     on: 'bg-accent text-white font-medium shadow-xs',
     off: 'text-muted hover:bg-hover',
   },
 }
 
-// A row of options where exactly one is chosen. options are { id, label }.
+// A row of options where exactly one is chosen. options are { id, label, count? }.
 function Segmented({ variant = 'framed', options, value, onChange, label }) {
   const style = styles[variant]
 
   return (
     <div role='group' aria-label={label} className={`inline-flex items-center text-sm ${style.wrap}`}>
-      {options.map(({ id, label: optionLabel }) => (
+      {options.map(({ id, label: optionLabel, count }) => (
         <button
           key={id}
           type='button'
@@ -30,6 +30,7 @@ function Segmented({ variant = 'framed', options, value, onChange, label }) {
           className={`px-4 py-2 rounded-md shrink-0 cursor-pointer ${value === id ? style.on : style.off} ${buttonMotion}`}
         >
           {optionLabel}
+          {count !== undefined && <span className='ml-2 text-xs opacity-70'>{count}</span>}
         </button>
       ))}
     </div>

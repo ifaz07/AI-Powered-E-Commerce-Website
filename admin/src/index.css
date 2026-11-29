@@ -3,18 +3,19 @@
 /* Design tokens for the admin console ("Editorial Noir", the warm dashboard version).
    Colors, fonts and corner sizes live here so every screen matches. Change a value and the console follows. */
 @theme {
-  --color-page: #fcf9f5;
+  --color-page: #fcf8fc;
   --color-surface: #ffffff;
-  --color-inset: #fcf9f5;
-  --color-line: #ece7df;
-  --color-line-strong: #dfd8cc;
-  --color-hover: #f3ede3;
+  --color-inset: #f6f2f7;
+  --color-line: #ebe7ec;
+  --color-line-strong: #dcd9dd;
+  --color-hover: #f0edf1;
+  --color-tonal: #f0edf1;
   --color-ink: #1b1b1e;
   --color-muted: #50453b;
   --color-outline: #82756a;
   --color-accent: #7d562d;
   --color-accent-strong: #6b4722;
-  --color-accent-soft: #f2ece2;
+  --color-accent-soft: #f4ebe0;
   --color-accent-ink: #623f18;
   --color-accent-line: #e4dcce;
   --color-terracotta: #9a442d;
@@ -27,6 +28,8 @@
   --color-info-soft: #c9e6ff;
   --color-info-ink: #001e2f;
   --color-neutral-soft: #eae7eb;
+  --color-tertiary: #3d627c;
+  --color-tertiary-soft: #c9e6ff;
   --color-switch-off: #e4e1e6;
 
   --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
