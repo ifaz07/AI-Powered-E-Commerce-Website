@@ -14,7 +14,7 @@ function ChoiceChips({ legend, name, options, selected, onToggle, error, type = 
               checked={selected.includes(id)}
               onChange={() => onToggle(id)}
             />
-            <span className='block px-4 py-2 rounded-full border border-line bg-surface text-label-lg uppercase text-muted transition-all duration-300 ease-out hover:border-accent hover:text-accent peer-checked:bg-ink peer-checked:border-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent'>
+            <span className='block px-4 py-2 rounded-full border border-line bg-surface text-label-lg uppercase text-muted transition-all duration-300 ease-out hover:border-accent hover:text-accent peer-checked:bg-accent peer-checked:border-accent peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent'>
               {label}
             </span>
           </label>
