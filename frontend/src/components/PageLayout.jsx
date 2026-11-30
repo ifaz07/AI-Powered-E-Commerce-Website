@@ -1,3 +1,4 @@
+import ConciergeWidget from './concierge/ConciergeWidget.jsx'
 import Footer from './Footer.jsx'
 import Nav from './Nav.jsx'
 import PageTransition from './PageTransition.jsx'
@@ -12,6 +13,7 @@ function PageLayout() {
         <PageTransition />
       </main>
       <Footer />
+      <ConciergeWidget />
     </>
   )
 }
